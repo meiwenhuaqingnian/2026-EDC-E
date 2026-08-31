@@ -1,0 +1,9 @@
+# Requires Python >= 3.10
+numpy>=1.24
+opencv-python>=4.8
+Pillow>=10.0
+pyserial>=3.5
+
+# Tests and audit visualizations
+pytest>=8.0
+matplotlib>=3.7

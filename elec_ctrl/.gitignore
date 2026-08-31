@@ -1,0 +1,60 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Tests, coverage, and type-checker caches
+.pytest_cache/
+.pytest-merge-tmp/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Packaging and build outputs
+build/
+dist/
+*.egg-info/
+
+# Temporary files and logs
+tmp/
+temp/
+*.tmp
+*.log
+
+# Camera diagnostics and machine-local calibration
+camera_diagnostics/
+**/a4_corners.json
+coordinate_scale.json
+tmp_camera_format_probe.py
+
+# Runtime camera captures and generated plans
+output/camera_a4_rectified.png
+output/camera_piece_mask.png
+output/camera_raw_a4_detected.png
+output/camera_raw.png
+output/camera_result_comparison.png
+output/camera_result_overlay.png
+output/camera_result.png
+output/piece_plan.json
+
+# IDE and operating-system metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Isolated Git worktrees
+.worktrees/
+output/camera_a4_rectified.png
+output/camera_a4_rectified.png
+./output

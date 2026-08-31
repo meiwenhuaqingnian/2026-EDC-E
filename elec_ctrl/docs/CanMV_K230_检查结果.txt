@@ -1,0 +1,72 @@
+CanMV K230 开发板检查结果
+=========================
+
+检查日期：2026-07-29
+检查环境：Windows
+
+一、设备连接结果
+
+电脑已检测到 CanMV K230 开发板。
+
+检测到的设备信息：
+
+- USB VID：1209
+- USB PID：ABD1
+- USB 设备类型：USB Composite Device（USB 复合设备）
+- 设备配置状态：ConfigFlags = 0（配置正常）
+- 串口设备：USB 串行设备
+- 串口号：COM11
+- 串口驱动：Microsoft usbser
+- 文件传输接口：CanMV
+- 文件传输驱动：WUDFWpdMtp
+- USB 子接口：
+  - MI_00：USB CDC 串口，对应 COM11
+  - MI_02：CanMV MTP 文件传输接口
+
+二、镜像检查结果
+
+开发板中已经存在镜像，并且镜像已成功启动。
+
+判断依据：
+
+1. 开发板成功枚举为 VID_1209、PID_ABD1 的 CanMV/OpenMV 协议设备。
+2. CanMV 镜像已经初始化 USB 复合设备。
+3. 系统中存在可用的 COM11 调试串口。
+4. 系统识别到了名称为 CanMV 的 MTP 文件传输接口。
+5. USB 设备 ConfigFlags 为 0，未发现设备配置错误。
+
+当前运行的镜像类型判断为：
+
+CanMV K230 MicroPython 镜像
+
+目前尚未读取镜像的具体版本号。读取版本号需要连接 COM11，并在
+MicroPython 环境中查询 sys.version；该操作可能中断开发板当前正在
+运行的脚本，因此本次只读检查未执行该操作。
+
+三、Conda 和 OpenCV 说明
+
+当前镜像不是常规 Ubuntu/Linux 桌面系统，不能直接在开发板上创建或
+安装 Conda 环境，也不能直接安装桌面版 opencv-python。
+
+建议的开发方式：
+
+1. 在 Windows 或 Ubuntu 电脑上安装 Conda、Python、OpenCV 和 NumPy。
+2. 在电脑上完成图像算法开发、模型训练和模型转换。
+3. 将算法改写为 CanMV MicroPython 支持的接口。
+4. 通过 COM11、CanMV IDE 或 CanMV VS Code 插件上传到开发板运行。
+5. 板端使用 sensor、image、media、KPU 等 CanMV API 完成图像采集、
+   图像处理和模型推理。
+
+如果必须使用完整 OpenCV，可考虑改用 K230 SDK/Linux 类镜像，并使用
+C++ OpenCV 或针对 RISC-V 架构自行构建相关组件。但这与当前 CanMV
+MicroPython 镜像属于不同的开发方式。
+
+四、最终结论
+
+1. CanMV K230 开发板已连接到电脑。
+2. 当前通信串口为 COM11。
+3. 开发板中已有 CanMV K230 MicroPython 镜像。
+4. 镜像已成功启动，USB 串口和 MTP 文件传输接口均已初始化。
+5. 当前镜像不支持直接安装 Conda。
+6. 可使用 CanMV MicroPython API 运行适配后的 Python 图像处理程序。
+
